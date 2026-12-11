@@ -362,7 +362,7 @@ end
 local function predictPos(part)
 	local pos = part.Position
 	if not Config.UsePrediction then return pos end
-	local vel = part.AssemblyLinearVelocity or part.Velocity or Vector3.zero
+	local vel = part.AssemblyLinearVelocity or part.Velocity or Vector3.new(0,0,0)
 	-- FIX: vertical prediction default 0 so it doesn't aim upward when target jumps
 	local pred = Vector3.new(
 		vel.X * Config.Prediction * (Config.PredictionHorizontal or 1),
@@ -2883,7 +2883,7 @@ end
 -- ====== HOOK (only if real support exists) ======
 local function getAimRayOrigin()
 	local cam = Workspace.CurrentCamera
-	if not cam then return Vector3.zero end
+	if not cam then return Vector3.new(0,0,0) end
 	return cam.CFrame.Position
 end
 
@@ -3040,7 +3040,7 @@ local function connectSignals()
 		if not tool or not tool:IsA("Tool") then return end
 		State.Connections[#State.Connections+1] = tool.Activated:Connect(function()
 			if not Config.TracersEnabled then return end
-			local from = (Camera and Camera.CFrame.Position) or Vector3.zero
+			local from = (Camera and Camera.CFrame.Position) or Vector3.new(0,0,0)
 			local to = State.AimWorldPos
 			if not to and State.TargetPart and State.TargetPart.Parent then
 				to = predictPos(State.TargetPart)
@@ -3120,3 +3120,44 @@ end
 init()
 
 return Config
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
