@@ -586,7 +586,7 @@ local function makeSlider(parent, text, minV, maxV, getVal, setVal, y, fmt)
 	corner(knob, 99)
 	local function fmtVal(v)
 		if fmt == "int" then return tostring(math.floor(v+0.5)) end
-		if fmt == "deg" then return tostring(math.floor(v+0.5)) .. "°" end
+		if fmt == "deg" then return tostring(math.floor(v+0.5)) .. " deg" end
 		if fmt == "pct" then return tostring(math.floor(v+0.5)) .. "%" end
 		if fmt == "float2" then return string.format("%.2f", v) end
 		if fmt == "float1" then return string.format("%.1f", v) end
@@ -630,7 +630,7 @@ local function makeDropdown(parent, text, options, getVal, setVal, y)
 	local list = mk("Frame", {Size=UDim2.new(1,-12,0,#options*26), Position=UDim2.new(0,6,0,34), BackgroundTransparency=1, ZIndex=6}, row)
 	local open = false
 	local function refresh()
-		btn.Text = tostring(getVal()) .. "  ▾"
+		btn.Text = tostring(getVal()) .. "  v"
 	end
 	local function rebuild()
 		for _,c in ipairs(list:GetChildren()) do c:Destroy() end
@@ -1371,16 +1371,16 @@ local function buildGui()
 		local top = mk("Frame", {Size=UDim2.new(1,0,0,58), BackgroundColor3=Color3.fromRGB(14,11,13), BackgroundTransparency=0.15, BorderSizePixel=0}, main)
 		mk("Frame", {Size=UDim2.new(1,0,0,1), Position=UDim2.new(0,0,1,-1), BackgroundColor3=Color3.fromRGB(60,30,38), BorderSizePixel=0}, top)
 		local logoDot = mk("Frame", {Size=UDim2.new(0,10,0,10), Position=UDim2.new(0,18,0,18), BackgroundColor3=accent(), BorderSizePixel=0}, top); corner(logoDot,99)
-		mk("Frame", {Size=UDim2.new(0,4,0,4), Position=UDim2.new(0,21,0,21), BackgroundColor3=Color3.fromRGB(255,220,225), BorderSizePixel=0}, top); corner(select(1, mk("Frame",{Size=UDim2.new(0,4,0,4),Position=UDim2.new(0,21,0,21),BackgroundColor3=Color3.fromRGB(255,220,225),BorderSizePixel=0}, top)),99))
+		local logoDotInner = mk("Frame", {Size=UDim2.new(0,4,0,4), Position=UDim2.new(0.5,-2,0.5,-2), BackgroundColor3=Color3.fromRGB(255,220,225), BorderSizePixel=0}, logoDot); corner(logoDotInner,99)
 		mk("TextLabel", {Size=UDim2.new(0,260,0,22), Position=UDim2.new(0,36,0,10), BackgroundTransparency=1, Text="KYROZ HUB", Font=Enum.Font.GothamBold, TextSize=18, TextColor3=Color3.fromRGB(245,236,238), TextXAlignment=Enum.TextXAlignment.Left}, top)
-		mk("TextLabel", {Size=UDim2.new(0,360,0,14), Position=UDim2.new(0,36,0,32), BackgroundTransparency=1, Text="PvP Interface  ?  Xeno / Delta / Mobile / PC", Font=Enum.Font.Gotham, TextSize=10, TextColor3=Color3.fromRGB(150,120,128), TextXAlignment=Enum.TextXAlignment.Left}, top)
+		mk("TextLabel", {Size=UDim2.new(0,360,0,14), Position=UDim2.new(0,36,0,32), BackgroundTransparency=1, Text="PvP Interface  -  Xeno / Delta / Mobile / PC", Font=Enum.Font.Gotham, TextSize=10, TextColor3=Color3.fromRGB(150,120,128), TextXAlignment=Enum.TextXAlignment.Left}, top)
 
 		local statusPill = mk("Frame", {Size=UDim2.new(0,220,0,24), Position=UDim2.new(0.5,-110,0,17), BackgroundColor3=Color3.fromRGB(24,16,18), BorderSizePixel=0}, top)
 		corner(statusPill, 99); stroke(statusPill, Color3.fromRGB(70,35,42), 1, 0.35)
 		local statusDot = mk("Frame", {Size=UDim2.new(0,7,0,7), Position=UDim2.new(0,10,0.5,-3), BackgroundColor3=accent(), BorderSizePixel=0}, statusPill); corner(statusDot,99)
 		local status = mk("TextLabel", {Size=UDim2.new(1,-24,1,0), Position=UDim2.new(0,22,0,0), BackgroundTransparency=1, Text=statusText(), Font=Enum.Font.GothamSemibold, TextSize=10, TextColor3=Color3.fromRGB(210,185,190), TextXAlignment=Enum.TextXAlignment.Left, TextTruncate=Enum.TextTruncate.AtEnd}, statusPill)
 
-		local mini = mk("TextButton", {Size=UDim2.new(0,34,0,28), Position=UDim2.new(1,-82,0,15), Text="?", BackgroundColor3=Color3.fromRGB(30,24,26), TextColor3=Color3.fromRGB(220,210,212), Font=Enum.Font.GothamBold, TextSize=14, BorderSizePixel=0, AutoButtonColor=false}, top)
+		local mini = mk("TextButton", {Size=UDim2.new(0,34,0,28), Position=UDim2.new(1,-82,0,15), Text="-", BackgroundColor3=Color3.fromRGB(30,24,26), TextColor3=Color3.fromRGB(220,210,212), Font=Enum.Font.GothamBold, TextSize=14, BorderSizePixel=0, AutoButtonColor=false}, top)
 		corner(mini,8); stroke(mini, Color3.fromRGB(70,45,52),1,0.4)
 		local close = mk("TextButton", {Size=UDim2.new(0,34,0,28), Position=UDim2.new(1,-42,0,15), Text="X", BackgroundColor3=Color3.fromRGB(70,20,28), TextColor3=Color3.fromRGB(255,210,215), Font=Enum.Font.GothamBold, TextSize=12, BorderSizePixel=0, AutoButtonColor=false}, top)
 		corner(close,8); stroke(close, Color3.fromRGB(140,50,60),1,0.35)
@@ -1403,15 +1403,15 @@ local function buildGui()
 		local pages = {}
 		local tabButtons = {}
 		local tabDefs = {
-			{id="aim", icon="?", label="Aim Assist"},
-			{id="combat", icon="?", label="Combat"},
-			{id="visuals", icon="?", label="Visuals"},
-			{id="movement", icon="?", label="Movement"},
-			{id="player", icon="?", label="Player"},
-			{id="world", icon="?", label="World"},
-			{id="optimizer", icon="?", label="Optimizer"},
-			{id="settings", icon="?", label="Settings"},
-			{id="configs", icon="?", label="Configs"},
+			{id="aim", icon="A", label="Aim Assist"},
+			{id="combat", icon="C", label="Combat"},
+			{id="visuals", icon="V", label="Visuals"},
+			{id="movement", icon="M", label="Movement"},
+			{id="player", icon="P", label="Player"},
+			{id="world", icon="W", label="World"},
+			{id="optimizer", icon="O", label="Optimizer"},
+			{id="settings", icon="S", label="Settings"},
+			{id="configs", icon="K", label="Configs"},
 		}
 
 		local function makePage()
